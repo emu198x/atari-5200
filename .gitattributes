@@ -1,0 +1,5 @@
+# Carried from emu198x/emu198x's .gitattributes with these paths.
+/test-data/atari/5200-board-owners/*.state binary
+/test-data/atari/5200-board-owners/*.bin binary
+/test-data/synthetic-cartridges/atari-5200-logo.bin binary
+/test-data/synthetic-firmware/atari-5200-*.rom binary
