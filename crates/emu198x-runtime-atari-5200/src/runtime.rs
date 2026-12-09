@@ -1,7 +1,7 @@
 //! Runtime wrapper for the Atari 5200.
 
 use crate::machine::Atari5200Machine as Atari5200;
-use common_atari_5200::{CartLayout, Cartridge};
+use emu198x_common_atari_5200::{CartLayout, Cartridge};
 use emu198x_shell::{
     AudioPacket, CapabilitySet, ControlCommand, FramePacket, HostIo, MachineCore, MachineError,
     MachineProfile, MachineTime, MediaKind, MediaSet, PixelFormat, ResetKind, RunResult,

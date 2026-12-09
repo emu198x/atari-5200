@@ -8,7 +8,7 @@ mod queries;
 mod runtime;
 mod snapshot;
 
-pub use common_atari_5200::Atari5200Region;
+pub use emu198x_common_atari_5200::Atari5200Region;
 pub use profiles::{BIOS_FIRMWARE_ID, Model, profile_for, profiles};
 pub use queries::Atari5200SessionQueryProvider;
 pub use runtime::Atari5200Runtime;

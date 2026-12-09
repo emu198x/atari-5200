@@ -1,7 +1,7 @@
 //! The live machine owns media bytes and positive cartridge-decode evidence.
-use common_atari_5200::CartLayout;
+use emu198x_common_atari_5200::CartLayout;
+use emu198x_runtime_atari_5200::{Atari5200Runtime, Atari5200SessionQueryProvider, Model};
 use emu198x_shell::{MachineCore, ResetKind, SessionQueryProvider};
-use runtime_atari_5200::{Atari5200Runtime, Atari5200SessionQueryProvider, Model};
 
 fn typed_cart(kind: u32, size: usize) -> Vec<u8> {
     let mut image = vec![0; 16];

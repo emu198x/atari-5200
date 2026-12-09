@@ -7,7 +7,7 @@
 //! for decode.
 
 use crate::machine::Atari5200Machine as Atari5200;
-use common_atari_5200::Atari5200State;
+use emu198x_common_atari_5200::Atari5200State;
 use emu198x_shell::{MachineCore, MachineError, MachineTime};
 use serde::{Deserialize, Serialize};
 

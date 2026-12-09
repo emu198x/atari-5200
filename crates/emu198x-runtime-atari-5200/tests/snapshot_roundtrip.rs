@@ -6,10 +6,10 @@
 //! the shared `MachineCore` surface, so it needs no firmware and runs on every
 //! push.
 
+use emu198x_runtime_atari_5200::{Atari5200Runtime, Model};
 use emu198x_shell::{
     HostIo, MachineCore, MachineTime, NullAudioSink, NullFrameSink, NullTraceSink,
 };
-use runtime_atari_5200::{Atari5200Runtime, Model};
 
 const MODEL: Model = Model::Ca018087;
 const WARMUP: u64 = 50_000;

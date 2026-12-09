@@ -1,6 +1,6 @@
 //! Fixed Atari 5200 CA021374 assembly. No VCS adaptor is emulated.
-use common_atari_5200::{Atari5200Board, Atari5200Core};
-pub use common_atari_5200::{Atari5200Region, CartLayout, Cartridge};
+use emu198x_common_atari_5200::{Atari5200Board, Atari5200Core};
+pub use emu198x_common_atari_5200::{Atari5200Region, CartLayout, Cartridge};
 pub struct Board;
 impl Atari5200Board for Board {
     const MACHINE_ID: &'static str = "atari-5200-ca021374";
@@ -11,7 +11,7 @@ pub type Atari5200 = Atari5200Core<Board>;
 #[cfg(test)]
 mod tests {
     use super::*;
-    use common_atari_5200::{Atari5200Region, Atari5200State};
+    use emu198x_common_atari_5200::{Atari5200Region, Atari5200State};
     fn cart() -> Vec<u8> {
         let mut rom = vec![0xea; 32768];
         rom[..8].copy_from_slice(&[0xa9, 0x46, 0x8d, 0x1a, 0xc0, 0x4c, 5, 0x40]);
@@ -92,7 +92,7 @@ mod tests {
 #[cfg(test)]
 mod malformed_board_tests {
     use super::*;
-    use common_atari_5200::Atari5200State;
+    use emu198x_common_atari_5200::Atari5200State;
     #[test]
     fn a_missing_lower_fire_line_cannot_arrive_in_a_saved_payload() {
         let mut state = Atari5200State::new(vec![0xea; 32768], vec![], Atari5200Region::Ntsc)

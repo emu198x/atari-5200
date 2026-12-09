@@ -1,11 +1,11 @@
 //! The selected physical 5200 owner. Board identity comes from its explicit profile.
 use crate::Model;
-use common_atari_5200::*;
+use emu198x_common_atari_5200::*;
 use serde::Serialize;
 pub enum Atari5200Machine {
-    Ca018087(machine_atari_5200_ca018087::Atari5200),
-    Ca020108(machine_atari_5200_ca020108::Atari5200),
-    Ca021374(machine_atari_5200_ca021374::Atari5200),
+    Ca018087(emu198x_machine_atari_5200_ca018087::Atari5200),
+    Ca020108(emu198x_machine_atari_5200_ca020108::Atari5200),
+    Ca021374(emu198x_machine_atari_5200_ca021374::Atari5200),
 }
 macro_rules! dispatch {
     ($s:expr, $m:ident => $body:expr) => {
@@ -20,27 +20,24 @@ impl Atari5200Machine {
     pub(crate) fn from_cartridge(cart: Cartridge, bios: Vec<u8>, model: Model) -> Self {
         match model {
             Model::Ca018087 => Self::Ca018087(
-                machine_atari_5200_ca018087::Atari5200::from_cartridge(cart, bios),
+                emu198x_machine_atari_5200_ca018087::Atari5200::from_cartridge(cart, bios),
             ),
             Model::Ca020108 => Self::Ca020108(
-                machine_atari_5200_ca020108::Atari5200::from_cartridge(cart, bios),
+                emu198x_machine_atari_5200_ca020108::Atari5200::from_cartridge(cart, bios),
             ),
             Model::Ca021374 => Self::Ca021374(
-                machine_atari_5200_ca021374::Atari5200::from_cartridge(cart, bios),
+                emu198x_machine_atari_5200_ca021374::Atari5200::from_cartridge(cart, bios),
             ),
         }
     }
     pub(crate) fn from_state(model: Model, state: Atari5200State) -> Result<Self, String> {
         match model {
-            Model::Ca018087 => {
-                machine_atari_5200_ca018087::Atari5200::from_state(state).map(Self::Ca018087)
-            }
-            Model::Ca020108 => {
-                machine_atari_5200_ca020108::Atari5200::from_state(state).map(Self::Ca020108)
-            }
-            Model::Ca021374 => {
-                machine_atari_5200_ca021374::Atari5200::from_state(state).map(Self::Ca021374)
-            }
+            Model::Ca018087 => emu198x_machine_atari_5200_ca018087::Atari5200::from_state(state)
+                .map(Self::Ca018087),
+            Model::Ca020108 => emu198x_machine_atari_5200_ca020108::Atari5200::from_state(state)
+                .map(Self::Ca020108),
+            Model::Ca021374 => emu198x_machine_atari_5200_ca021374::Atari5200::from_state(state)
+                .map(Self::Ca021374),
         }
     }
     pub fn board_id(&self) -> &'static str {

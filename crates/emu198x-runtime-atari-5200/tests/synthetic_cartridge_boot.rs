@@ -16,10 +16,10 @@
 
 use std::path::PathBuf;
 
+use emu198x_runtime_atari_5200::{Atari5200Runtime, Model};
 use emu198x_shell::{
     HostIo, MachineCore, MachineTime, NullAudioSink, NullFrameSink, NullTraceSink,
 };
-use runtime_atari_5200::{Atari5200Runtime, Model};
 
 const MODEL: Model = Model::Ca018087;
 /// Colour clocks in one NTSC frame, near enough for a sixty-frame settle.
@@ -39,7 +39,7 @@ fn the_synthetic_cartridge_boots_through_the_handover_bios() {
 
     let mut firmware = emu198x_shell::FirmwareSet::new();
     firmware.push(emu198x_shell::FirmwareImage::new(
-        runtime_atari_5200::BIOS_FIRMWARE_ID,
+        emu198x_runtime_atari_5200::BIOS_FIRMWARE_ID,
         &bios,
     ));
     let mut runtime =

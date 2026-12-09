@@ -1,6 +1,6 @@
 //! Independent original v20 engine output, not regenerated expectations.
+use emu198x_runtime_atari_5200::{Atari5200Runtime, Model};
 use emu198x_shell::{HostIo, InputEvent, MachineCore, MachineError, NullTraceSink};
-use runtime_atari_5200::{Atari5200Runtime, Model};
 #[derive(Default)]
 struct Frames(Vec<u8>);
 impl emu198x_shell::FrameSink for Frames {
