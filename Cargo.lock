@@ -272,7 +272,7 @@ dependencies = [
 
 [[package]]
 name = "emu198x-runtime-atari-5200"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "emu198x-atari-gtia",
  "emu198x-common-atari-5200",
