@@ -44,7 +44,7 @@ impl Model {
     #[must_use]
     pub fn firmware_sources(self) -> Vec<emu198x_shell::FirmwareSource> {
         vec![
-            emu198x_shell::FirmwareSource::optional(BIOS_FIRMWARE_ID, &["bios.rom", "5200.rom"])
+            emu198x_shell::FirmwareSource::required(BIOS_FIRMWARE_ID, &["bios.rom", "5200.rom"])
                 .with_env_var("EMU198X_A5200_BIOS"),
         ]
     }
@@ -107,12 +107,12 @@ pub fn profile_for(model: Model) -> MachineProfile {
         family: Family::Other,
         region: model.region(),
         release_year: 1982,
-        summary: "Atari 5200 — 6502C + ANTIC + GTIA + POKEY, 16 KB RAM, optional 2 KB BIOS, cartridge required. VCS adaptor and analogue calibration remain unqualified.".into(),
+        summary: "Atari 5200 — 6502C + ANTIC + GTIA + POKEY, 16 KB RAM, 2 KB BIOS and cartridge required. VCS adaptor and analogue calibration remain unqualified.".into(),
         clock: ClockDesc::new("colour-clock", ClockRate::from_hz(3_579_545)),
         firmware: vec![FirmwareRequirement::new(
             BIOS_FIRMWARE_ID,
-            "Atari 5200 BIOS (2 KB) — optional",
-            true,
+            "Atari 5200 BIOS (2 KB)",
+            false,
         )],
         media_slots: vec![MediaSlot::new(
             "cartridge-1",
@@ -134,9 +134,13 @@ mod tests {
     use super::*;
 
     #[test]
-    fn profile_declares_optional_bios() {
+    fn profile_requires_the_bios() {
+        // A real 5200 always runs its BIOS, which sets up the interrupt
+        // vectors and hands over to the cartridge. Without it, the top of
+        // memory mirrors the cartridge and the CPU starts somewhere arbitrary.
         let p = profile_for(Model::Ca018087);
         assert_eq!(p.firmware.len(), 1);
-        assert!(p.firmware[0].optional);
+        assert!(!p.firmware[0].optional);
+        assert!(!Model::Ca018087.firmware_sources()[0].optional);
     }
 }
