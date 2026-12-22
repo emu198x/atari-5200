@@ -7,6 +7,7 @@ description = "Atari 5200 CA021374 fixed NTSC board — 6502 'Sally' + ANTIC + G
 version = "0.53.3"
 edition.workspace = true
 license.workspace = true
+homepage.workspace = true
 repository.workspace = true
 
 [dependencies]
