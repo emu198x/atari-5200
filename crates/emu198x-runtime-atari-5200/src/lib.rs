@@ -1,6 +1,7 @@
 //! Atari 5200 family metadata and runtime surface.
 
 mod input;
+mod known_firmware;
 mod machine;
 pub use machine::Atari5200Machine;
 mod profiles;
