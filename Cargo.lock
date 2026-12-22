@@ -226,7 +226,7 @@ dependencies = [
 
 [[package]]
 name = "emu198x-common-atari-5200"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "emu198x-atari-antic",
  "emu198x-atari-gtia",
@@ -239,7 +239,7 @@ dependencies = [
 
 [[package]]
 name = "emu198x-machine-atari-5200-ca018087"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "emu198x-common-atari-5200",
  "postcard",
@@ -247,7 +247,7 @@ dependencies = [
 
 [[package]]
 name = "emu198x-machine-atari-5200-ca020108"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "emu198x-common-atari-5200",
  "postcard",
@@ -255,7 +255,7 @@ dependencies = [
 
 [[package]]
 name = "emu198x-machine-atari-5200-ca021374"
-version = "0.53.3"
+version = "0.53.4"
 dependencies = [
  "emu198x-common-atari-5200",
  "postcard",
@@ -272,7 +272,7 @@ dependencies = [
 
 [[package]]
 name = "emu198x-runtime-atari-5200"
-version = "0.54.0"
+version = "0.54.1"
 dependencies = [
  "emu198x-atari-gtia",
  "emu198x-common-atari-5200",
