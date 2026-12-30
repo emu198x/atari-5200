@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.54.3](https://github.com/emu198x/atari-5200/compare/emu198x-runtime-atari-5200-v0.54.2...emu198x-runtime-atari-5200-v0.54.3) - 2026-12-30
+
+### Performance
+
+- run the Atari 5200 with 5% less processor time
+
 ## [0.54.2](https://github.com/emu198x/atari-5200/compare/emu198x-runtime-atari-5200-v0.54.1...emu198x-runtime-atari-5200-v0.54.2) - 2026-12-29
 
 ### Performance
