@@ -500,6 +500,7 @@ impl Atari5200State {
 
     /// Take the POKEY audio buffer.
     pub fn take_audio_buffer(&mut self) -> Vec<f32> {
+        self.pokey.take_channel_buffers(); // Discard them, or they pile up.
         self.pokey.take_buffer()
     }
 
@@ -689,6 +690,20 @@ impl Atari5200State {
 mod tests {
     use super::Atari5200State as Atari5200;
     use super::*;
+
+    /// POKEY keeps each channel's samples beside the mixed ones. Nothing here
+    /// reads them, so they must go with the sound or memory grows all game.
+    #[test]
+    fn taking_the_sound_leaves_no_samples_behind() {
+        let mut machine =
+            Atari5200::new(trap_rom_8k(), vec![], Atari5200Region::Ntsc).expect("machine");
+        for _ in 0..2 {
+            machine.run_frame();
+            assert!(!machine.take_audio_buffer().is_empty());
+        }
+        let left = machine.pokey.take_channel_buffers();
+        assert!(left.iter().all(Vec::is_empty));
+    }
 
     #[test]
     fn pot_supply_gating_and_restore_retain_all_raw_axes() {
