@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.53.6](https://github.com/emu198x/atari-5200/compare/emu198x-common-atari-5200-v0.53.5...emu198x-common-atari-5200-v0.53.6) - 2026-12-31
+
+### Fixed
+
+- stop memory growing while an Atari 5200 plays
+
 ## [0.53.5](https://github.com/emu198x/atari-5200/compare/emu198x-common-atari-5200-v0.53.4...emu198x-common-atari-5200-v0.53.5) - 2026-12-29
 
 ### Performance
