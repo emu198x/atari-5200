@@ -50,6 +50,21 @@ fn fixture(selector: usize, kind: &str) -> Vec<u8> {
     )
     .expect("frozen original fixture")
 }
+
+#[path = "../../../test-data/atari-pokey/legacy-envelope-comparison.rs"]
+mod legacy;
+
+/// Compare a save made now with a version 20 one of the same machine. Only the
+/// form of the POKEY's stick scan may differ, and the sticks must be where they
+/// were.
+fn assert_same_but_for_the_stick_scan(now: &[u8], then: &[u8]) {
+    assert_eq!((now[0], then[0]), (21, 20));
+    let (now, then) = (legacy::split(now), legacy::split(then));
+    assert!(now.rest[1..] == then.rest[1..], "the rest of the machine");
+    assert!(now.old_noise && then.old_noise, "a save keeps its noise");
+    assert_eq!(now.pots, then.pots);
+}
+
 #[test]
 fn explicit_four_port_owners_retain_original_v20_continuations() {
     for model in [Model::Ca018087, Model::Ca020108] {
@@ -58,7 +73,11 @@ fn explicit_four_port_owners_retain_original_v20_continuations() {
             let after = relabel(&fixture(selector, "after.state"), model);
             let mut m = Atari5200Runtime::blank(model);
             m.restore(&before).expect("explicit board envelope");
-            assert_eq!(m.snapshot().expect("roundtrip"), before);
+            let loaded = m.snapshot().expect("loaded");
+            assert_same_but_for_the_stick_scan(&loaded, &before);
+            let mut again = Atari5200Runtime::blank(model);
+            again.restore(&loaded).expect("the save it writes now");
+            assert_eq!(again.snapshot().expect("roundtrip"), loaded);
             let (mut frames, mut audio) = (Frames::default(), Audio::default());
             let later = [
                 InputEvent::Button {
@@ -97,11 +116,7 @@ fn explicit_four_port_owners_retain_original_v20_continuations() {
                 fixture(selector, "audio.bin"),
                 "float audio for {model:?}/{selector}"
             );
-            assert_eq!(
-                m.snapshot().expect("final"),
-                after,
-                "complete final state for {model:?}/{selector}"
-            );
+            assert_same_but_for_the_stick_scan(&m.snapshot().expect("final"), &after);
         }
     }
 }

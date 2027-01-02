@@ -713,6 +713,7 @@ mod tests {
         for (port, [x, y]) in positions.into_iter().enumerate() {
             machine.set_controller_joystick(port, x, y);
         }
+        machine.poke(0xe80f, 2); // SKCTL: let the stick count run
         machine.poke(0xc01f, 0); // shared pot supply disabled
         machine.poke(0xe80b, 0);
         for _ in 0..230 * 114 * 2 {
