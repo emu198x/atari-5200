@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.53.7](https://github.com/emu198x/atari-5200/compare/emu198x-common-atari-5200-v0.53.6...emu198x-common-atari-5200-v0.53.7) - 2027-01-02
+
+### Fixed
+
+- *(atari-5200)* make left and up work on the sticks
+
 ## [0.53.6](https://github.com/emu198x/atari-5200/compare/emu198x-common-atari-5200-v0.53.5...emu198x-common-atari-5200-v0.53.6) - 2026-12-31
 
 ### Fixed
