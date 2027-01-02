@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.53.7](https://github.com/emu198x/atari-5200/compare/emu198x-machine-atari-5200-ca020108-v0.53.6...emu198x-machine-atari-5200-ca020108-v0.53.7) - 2027-01-02
+
+### Dependencies
+
+- updated the following local packages: emu198x-common-atari-5200
+
 ## [0.53.6](https://github.com/emu198x/atari-5200/compare/emu198x-machine-atari-5200-ca020108-v0.53.5...emu198x-machine-atari-5200-ca020108-v0.53.6) - 2026-12-31
 
 ### Dependencies
