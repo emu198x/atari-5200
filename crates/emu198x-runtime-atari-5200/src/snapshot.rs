@@ -41,7 +41,10 @@ use crate::runtime::Atari5200Runtime;
 /// Version 18 carries ANTIC's two-cycle CHBASE delay.
 /// Version 19 retains POKEY partial audio integration and DC-filter history.
 /// Version 20 preserves the physical POKEY keyboard scan stage.
-const SNAPSHOT_VERSION: u16 = 20;
+/// Version 21 stores POKEY's stick scan as one counter and its charge.
+const SNAPSHOT_VERSION: u16 = 21;
+/// Still loads: POKEY converts the eight stick counters it used to save.
+const EIGHT_STICK_COUNTERS_VERSION: u16 = 20;
 
 /// Borrowing envelope used during encode — avoids cloning the live machine.
 #[derive(Serialize)]
@@ -84,7 +87,7 @@ pub(crate) fn decode(runtime: &mut Atari5200Runtime, bytes: &[u8]) -> Result<(),
             reason: format!("decode failed: {reason}"),
         }
     })?;
-    if version != SNAPSHOT_VERSION {
+    if !matches!(version, SNAPSHOT_VERSION | EIGHT_STICK_COUNTERS_VERSION) {
         return Err(MachineError::InvalidSnapshot {
             reason: format!("unsupported snapshot version {version}; expected {SNAPSHOT_VERSION}"),
         });
@@ -93,7 +96,7 @@ pub(crate) fn decode(runtime: &mut Atari5200Runtime, bytes: &[u8]) -> Result<(),
         postcard::from_bytes(bytes).map_err(|reason| MachineError::InvalidSnapshot {
             reason: format!("decode failed: {reason}"),
         })?;
-    debug_assert_eq!(snapshot.version, SNAPSHOT_VERSION);
+    debug_assert_eq!(snapshot.version, version);
     if snapshot.model_id != runtime.model().model_id() {
         return Err(MachineError::InvalidSnapshot {
             reason: format!(
@@ -139,7 +142,7 @@ mod tests {
         let old = postcard::to_allocvec(&19u16).expect("old version prefix");
         let error = decode(&mut runtime, &old).expect_err("old layout must reject");
         assert!(matches!(error, MachineError::InvalidSnapshot { reason }
-            if reason == "unsupported snapshot version 19; expected 20"));
+            if reason == "unsupported snapshot version 19; expected 21"));
         assert_eq!(super::encode(&runtime).expect("unchanged snapshot"), before);
     }
 

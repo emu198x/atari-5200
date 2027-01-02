@@ -15,3 +15,8 @@ Previously produced audio is consumed before the checkpoint, so the frozen
 stream contains future output only. Separate existing tests retain debounce
 and scan-phase coverage. `SHA256SUMS` binds all sixteen outputs and the exact
 original generator; any missing or changed fixture is a verification failure.
+
+Save version 21 stores POKEY's stick scan as one counter, so a machine loaded
+from these files writes it back in a new form. The test compares every other
+byte, and the position and last reading of each stick. The files are
+unchanged.

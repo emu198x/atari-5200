@@ -105,6 +105,25 @@ fn hex(values: &[u8]) -> String {
         .collect::<Vec<_>>()
         .join(":")
 }
+/// The ends and the middle of both axes, as a program reads them.
+#[test]
+fn the_sticks_centre_and_reach_both_ends() {
+    for port in 1..=4 {
+        for (value, count) in [(i16::MIN, 0), (0, 114), (i16::MAX, 228)] {
+            let (cart, bios) = firmware(0, 2);
+            let mut runtime =
+                Atari5200Runtime::new(Model::Ca018087, cart, bios).expect("original cartridge");
+            run(
+                &mut runtime,
+                &[axis(port, "x", value), axis(port, "y", value)],
+            );
+            let pots = capture(&runtime).1;
+            let first = usize::from(port - 1) * 2;
+            assert_eq!(pots[first..first + 2], [count; 2], "port {port} at {value}");
+        }
+    }
+}
+
 #[test]
 fn all_controller_routes_execute_through_the_guest() {
     let mut failures = 0;
@@ -151,7 +170,14 @@ fn all_controller_routes_execute_through_the_guest() {
                             Atari5200Runtime::new(Model::Ca018087, cart, bios).expect("control");
                         run(&mut idle, &[]);
                         let mut expected_pots = capture(&idle).1;
+                        // With both low bits of SKCTL clear, POKEY holds its
+                        // 15 kHz clock, and the stick count stands at zero.
+                        let counting = skctl & 3 != 0;
+                        if !counting {
+                            assert_eq!(expected_pots, [0; 8], "count held");
+                        }
                         if let Some(i) = index
+                            && counting
                             && (kind == "x" || kind == "y")
                         {
                             expected_pots[i * 2 + usize::from(kind == "y")] = 228;
